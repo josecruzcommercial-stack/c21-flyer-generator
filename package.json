@@ -4,7 +4,8 @@
   "description": "C21 Commercial Providence Flyer Generator",
   "main": "c21_proxy_server.js",
   "scripts": {
-    "start": "node c21_proxy_server.js"
+    "start": "node c21_proxy_server.js",
+    "build": "echo build done"
   },
   "engines": {
     "node": ">=18"
