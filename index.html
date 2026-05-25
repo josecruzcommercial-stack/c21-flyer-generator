@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C21 Commercial Providence</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0D0D0D;color:#fff;font-family:"Barlow Semi Condensed",Arial Narrow,sans-serif;min-height:100vh;}
+.topbar{background:#0D0D0D;border-bottom:3px solid #BEAF87;padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:200;}
+.tl{display:flex;align-items:center;gap:12px;}
+.tl h1{font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:700;color:#fff;line-height:1;white-space:nowrap;}
+.tl p{font-size:10px;color:#BEAF87;letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.tb-badge{margin-left:auto;background:#BEAF87;color:#0D0D0D;font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;}
+.tabs{display:flex;background:#111;border-bottom:1px solid #2a2a2a;position:sticky;top:63px;z-index:100;}
+.tab{flex:1;padding:13px 8px;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#555;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;}
+.tab:hover{color:#BEAF87;}.tab.active{color:#BEAF87;border-bottom-color:#BEAF87;}
+.page{display:none;}.page.active{display:block;}
+.split{display:grid;grid-template-columns:400px 1fr;min-height:calc(100vh - 106px);}
+.fp{background:#111;border-right:1px solid #2a2a2a;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 106px);}
+.pp{background:#0a0a0a;display:flex;flex-direction:column;align-items:center;padding:22px;overflow-y:auto;}
+.stitle{font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#BEAF87;margin-bottom:9px;padding-bottom:6px;border-bottom:1px solid #2a2a2a;}
+.field{display:flex;flex-direction:column;gap:5px;}
+.fg{display:flex;flex-direction:column;gap:11px;}
+label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#808285;}
+input,select,textarea{background:#1a1a1a;border:1px solid #2a2a2a;color:#fff;font-family:"Barlow Semi Condensed",sans-serif;font-size:14px;padding:9px 12px;outline:none;width:100%;transition:border-color .2s;}
+input:focus,select:focus,textarea:focus{border-color:#BEAF87;}
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.cw{position:relative;}.cw input{padding-right:88px;border-color:#BEAF87;}
+.cb{position:absolute;right:0;top:0;bottom:0;background:#BEAF87;color:#0D0D0D;font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;border:none;padding:0 14px;cursor:pointer;}
+.cb:hover{background:#d4c99a;}.cb:disabled{background:#444;color:#777;cursor:not-allowed;}
+.odiv{display:flex;align-items:center;gap:10px;color:#444;font-size:10px;letter-spacing:2px;text-transform:uppercase;}
+.odiv::before,.odiv::after{content:"";flex:1;height:1px;background:#2a2a2a;}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.tbtn{background:#1a1a1a;border:1px solid #2a2a2a;color:#808285;font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;padding:8px 4px;cursor:pointer;text-align:center;transition:all .2s;line-height:1.2;}
+.tbtn:hover{border-color:#BEAF87;color:#BEAF87;}.tbtn.active{background:#BEAF87;color:#0D0D0D;border-color:#BEAF87;}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.sbtn{background:#1a1a1a;border:1px solid #2a2a2a;color:#808285;font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px;cursor:pointer;text-align:center;transition:all .2s;}
+.sbtn:hover{border-color:#BEAF87;color:#BEAF87;}.sbtn.active{background:#BEAF87;color:#0D0D0D;border-color:#BEAF87;}
+.pzone{border:2px dashed #2a2a2a;background:#1a1a1a;cursor:pointer;transition:all .2s;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;overflow:hidden;}
+.pzone:hover,.pzone.drag{border-color:#BEAF87;background:#1e1e1e;}
+.pzone.has{border-style:solid;border-color:#BEAF87;}
+.pzone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.pzone .ov{position:absolute;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#BEAF87;}
+.pzone.has:hover .ov{opacity:1;}
+.pzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.plabel{font-size:9px;color:#444;letter-spacing:1px;text-transform:uppercase;text-align:center;}
+.mainpz{height:155px;}.sgrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}.spz{height:66px;}
+.gbtn{background:#BEAF87;color:#0D0D0D;font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:800;letter-spacing:3px;text-transform:uppercase;border:none;padding:15px;cursor:pointer;width:100%;}
+.gbtn:hover{background:#d4c99a;}.gbtn:disabled{background:#333;color:#555;cursor:not-allowed;}
+.aistatus{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1a1a1a;border:1px solid #2a2a2a;border-left:3px solid #BEAF87;font-size:12px;color:#808285;}
+.aidot{width:7px;height:7px;border-radius:50%;background:#BEAF87;flex-shrink:0;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.ptop{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.plabel2{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#444;}
+.abtn{background:#1a1a1a;border:1px solid #2a2a2a;color:#BEAF87;font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:8px 14px;cursor:pointer;}
+.abtn:hover{background:#BEAF87;color:#0D0D0D;}.abtn:disabled{opacity:.3;cursor:not-allowed;}
+.pfw{width:100%;max-width:540px;overflow:hidden;height:675px;}
+.pfw iframe{width:1080px;height:1350px;border:none;transform-origin:top left;transform:scale(.5);display:block;}
+.empty{width:100%;max-width:540px;aspect-ratio:1080/1350;background:#111;border:1px solid #2a2a2a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
+.empty p{font-size:10px;color:#333;letter-spacing:2px;text-transform:uppercase;text-align:center;line-height:2.2;}
+.loadwrap{width:100%;max-width:540px;aspect-ratio:1080/1350;background:#111;border:1px solid #BEAF87;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;}
+.loadwrap.show{display:flex;}
+.spin{width:44px;height:44px;border:3px solid #2a2a2a;border-top-color:#BEAF87;border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lmain{font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#BEAF87;}
+.lsub{font-size:11px;color:#555;letter-spacing:1px;text-align:center;}
+.dlbar{display:flex;gap:10px;margin-top:14px;width:100%;max-width:540px;}
+.dlbtn{flex:1;background:#BEAF87;color:#0D0D0D;font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:800;letter-spacing:2px;text-transform:uppercase;border:none;padding:13px;cursor:pointer;}
+.dlbtn:hover{background:#d4c99a;}
+.dlbtn2{flex:1;background:#1a1a1a;border:1px solid #BEAF87;color:#BEAF87;font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:13px;cursor:pointer;}
+.dlbtn2:hover{background:#BEAF87;color:#0D0D0D;}
+.am{padding:24px;max-width:960px;margin:0 auto;}
+.am h2{font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#BEAF87;margin-bottom:5px;}
+.am p{font-size:13px;color:#808285;margin-bottom:22px;}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:20px;}
+.acard{background:#111;border:1px solid #2a2a2a;padding:14px;display:flex;flex-direction:column;gap:10px;}
+.actop{display:flex;align-items:center;gap:12px;}
+.apu{width:70px;height:70px;border-radius:50%;border:2px solid #2a2a2a;background:#1a1a1a;position:relative;cursor:pointer;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.apu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.apu input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.apu:hover{border-color:#BEAF87;}
+.afields{flex:1;display:flex;flex-direction:column;gap:6px;}
+.afields input{font-size:12px;padding:6px 10px;}
+.atoggle{display:flex;align-items:center;gap:10px;font-size:11px;color:#808285;}
+.tog{width:34px;height:18px;background:#2a2a2a;border-radius:9px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;}
+.tog.on{background:#BEAF87;}
+.tog::after{content:"";position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:2px;left:2px;transition:left .2s;}
+.tog.on::after{left:18px;}
+.addabtn{background:#1a1a1a;border:1px dashed #2a2a2a;color:#555;font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px;cursor:pointer;width:100%;}
+.addabtn:hover{border-color:#BEAF87;color:#BEAF87;}
+.savebtn{background:#BEAF87;color:#0D0D0D;font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:800;letter-spacing:3px;text-transform:uppercase;border:none;padding:13px 28px;cursor:pointer;}
+.savebtn:hover{background:#d4c99a;}
+.saveok{display:none;font-size:12px;color:#BEAF87;letter-spacing:1px;margin-top:8px;}
+.delabtn{background:none;border:none;color:#444;cursor:pointer;font-size:14px;padding:2px 6px;}
+.delabtn:hover{color:#C0392B;}
+.smp{padding:24px;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:20px;}
+.smp h2{font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#BEAF87;margin-bottom:5px;}
+.smp p{font-size:13px;color:#808285;}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.platbtn{background:#1a1a1a;border:1px solid #2a2a2a;color:#808285;font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 8px;cursor:pointer;text-align:center;transition:all .2s;}
+.platbtn:hover{border-color:#BEAF87;color:#BEAF87;}.platbtn.active{background:#BEAF87;color:#0D0D0D;border-color:#BEAF87;}
+.capbox{background:#1a1a1a;border:1px solid #2a2a2a;padding:16px;font-size:14px;color:#fff;line-height:1.7;white-space:pre-wrap;min-height:200px;}
+.gencap{background:#BEAF87;color:#0D0D0D;font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:800;letter-spacing:3px;text-transform:uppercase;border:none;padding:14px;cursor:pointer;width:100%;}
+.gencap:hover{background:#d4c99a;}.gencap:disabled{background:#333;color:#555;cursor:not-allowed;}
+.copycap{background:#1a1a1a;border:1px solid #2a2a2a;color:#BEAF87;font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:12px;cursor:pointer;width:100%;}
+.copycap:hover{background:#BEAF87;color:#0D0D0D;}
+.htags{background:#111;border:1px solid #2a2a2a;padding:14px;font-size:12px;color:#BEAF87;line-height:1.8;word-break:break-all;}
+.photo-pick-btn{width:100%;background:#1a1a1a;border:2px dashed #2a2a2a;color:#808285;font-family:"Barlow Semi Condensed",sans-serif;font-size:14px;padding:14px;cursor:pointer;text-align:center;transition:all .2s;display:block;}
+.photo-pick-btn:hover{border-color:#BEAF87;color:#BEAF87;}
+.photo-pick-btn.picked{border-style:solid;border-color:#BEAF87;color:#BEAF87;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tl">
+    <svg width="38" height="38" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="24" stroke="#BEAF87" stroke-width="3" fill="none" stroke-dasharray="108 40" stroke-dashoffset="-9"/><text x="28" y="36" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="20" font-weight="900" fill="#BEAF87">21</text></svg>
+    <div><h1>CENTURY 21 COMMERCIAL</h1><p>Providence &#8212; Flyer Generator</p></div>
+  </div>
+  <div class="tb-badge">AI Powered</div>
+</div>
+<div class="tabs">
+  <div class="tab active" onclick="goTab('flyer')">&#9889; Create Flyer</div>
+  <div class="tab" onclick="goTab('agents')">Agents</div>
+  <div class="tab" onclick="goTab('social')">Social Media</div>
+</div>
+
+<div class="page active" id="pg-flyer">
+<div class="split">
+<div class="fp">
+  <div class="aistatus"><div class="aidot"></div><span id="aiTxt">Ready &#8212; paste Crexi link or fill in details</span></div>
+  <div id="apiSection" style="display:none;">
+    <input type="password" id="apiKey" value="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">
+  </div>
+  <div>
+    <div class="stitle">Step 1 &#8212; Listing Link (Auto-Fill)</div>
+    <div class="fg">
+      <div class="field">
+        <label>LoopNet Link</label>
+        <div class="cw"><input type="url" id="crexiUrl" placeholder="https://www.loopnet.com/Listing/..."/><button class="cb" id="crexiBtn" onclick="readLink('loopnet')">Search &#8594;</button></div>
+      </div>
+      <div class="field">
+        <label>Crexi Link</label>
+        <div class="cw"><input type="url" id="crexiUrl2" placeholder="https://www.crexi.com/properties/..."/><button class="cb" id="crexiBtn2" onclick="readLink('crexi')">Search &#8594;</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="odiv">or fill manually</div>
+  <div>
+    <div class="stitle">Step 2 &#8212; Property Type</div>
+    <div class="tgrid">
+      <button class="tbtn active" onclick="setType(this,'OFFICE SPACE','OFFICE &#8226; CREATIVE &#8226; MIXED-USE','office')">Office Space</button>
+      <button class="tbtn" onclick="setType(this,'FLEX SPACE','OFFICE &#8226; WAREHOUSE &#8226; FLEX USE','flex')">Flex Space</button>
+      <button class="tbtn" onclick="setType(this,'RETAIL SPACE','STOREFRONT &#8226; STRIP CENTER &#8226; PAD SITE','retail')">Retail</button>
+      <button class="tbtn" onclick="setType(this,'INDUSTRIAL','WAREHOUSE &#8226; DISTRIBUTION &#8226; MANUFACTURING','industrial')">Industrial</button>
+      <button class="tbtn" onclick="setType(this,'MULTI-FAMILY','APARTMENT &#8226; DUPLEX &#8226; MIXED-USE RES.','multifamily')">Multi-Family</button>
+      <button class="tbtn" onclick="setType(this,'LAND FOR SALE','DEVELOPMENT &#8226; COMMERCIAL &#8226; MIXED-USE','land')">Land / Dev</button>
+      <button class="tbtn" onclick="setType(this,'MEDICAL OFFICE','HEALTHCARE &#8226; DENTAL &#8226; SPECIALTY','medical')">Medical</button>
+      <button class="tbtn" onclick="setType(this,'RESTAURANT','FOOD SERVICE &#8226; QSR &#8226; FULL SERVICE','restaurant')">Restaurant</button>
+      <button class="tbtn" onclick="setType(this,'AUTO BODY SHOP','AUTOMOTIVE &#8226; SERVICE &#8226; REPAIR','autobody')">Auto Body</button>
+      <button class="tbtn" onclick="setType(this,'CAR DEALERSHIP','AUTO SALES &#8226; SERVICE &#8226; SHOWROOM','dealership')">Car Dealership</button>
+      <button class="tbtn" onclick="setType(this,'SELF STORAGE','CLIMATE CONTROLLED &#8226; DRIVE-UP','storage')">Self Storage</button>
+      <button class="tbtn" onclick="setType(this,'HOTEL','FULL SERVICE &#8226; LIMITED SERVICE &#8226; BOUTIQUE','hotel')">Hotel</button>
+      <button class="tbtn" onclick="setType(this,'GAS STATION','FUEL &#8226; CONVENIENCE &#8226; CAR WASH','gasstation')">Gas Station</button>
+      <button class="tbtn" onclick="setType(this,'MIXED-USE','RETAIL &#8226; OFFICE &#8226; RESIDENTIAL','mixeduse')">Mixed-Use</button>
+      <button class="tbtn" onclick="setType(this,'COMMERCIAL','COMMERCIAL &#8226; INVESTMENT &#8226; INCOME','other')">Other</button>
+    </div>
+  </div>
+  <div>
+    <div class="stitle">Step 3 &#8212; Listing Status</div>
+    <div class="sgrid">
+      <button class="sbtn active" onclick="setStatus(this,'FOR SALE')">For Sale</button>
+      <button class="sbtn" onclick="setStatus(this,'FOR LEASE')">For Lease</button>
+      <button class="sbtn" onclick="setStatus(this,'SOLD')">Sold</button>
+      <button class="sbtn" onclick="setStatus(this,'UNDER CONTRACT')">Under Contract</button>
+    </div>
+  </div>
+  <div>
+    <div class="stitle">Step 4 &#8212; Property Details</div>
+    <div class="fg">
+      <div class="field"><label>Address</label><input type="text" id="address" placeholder="405 Morson St, Raleigh, NC 27601"></div>
+      <div class="tc">
+        <div class="field"><label>Price / Rate</label><input type="text" id="price" placeholder="$1,250,000"></div>
+        <div class="field"><label>Price Label</label><input type="text" id="priceLabel" placeholder="Asking Price"></div>
+      </div>
+      <div class="tc">
+        <div class="field"><label>Building Size</label><input type="text" id="sqf" placeholder="2,025 SQF"></div>
+        <div class="field"><label>Zoning</label><input type="text" id="zoning" placeholder="OX-3"></div>
+      </div>
+      <div class="field"><label>Feature 1</label><input type="text" id="feat1" placeholder="Key selling point 1"></div>
+      <div class="field"><label>Feature 2</label><input type="text" id="feat2" placeholder="Key selling point 2"></div>
+      <div class="field"><label>Feature 3</label><input type="text" id="feat3" placeholder="Key selling point 3"></div>
+      <div class="field"><label>Feature 4</label><input type="text" id="feat4" placeholder="Key selling point 4"></div>
+    </div>
+  </div>
+  <div>
+    <div class="stitle">Step 5 &#8212; Property Photos</div>
+    <div class="fg">
+      <div class="field">
+        <label>Main Hero Photo</label>
+        <button class="photo-pick-btn" onclick="document.getElementById('inp_main').click()">
+          <span id="lbl_main">&#128247; Tap to Choose Main Photo</span>
+        </button>
+        <input type="file" id="inp_main" accept="image/*" style="display:none;" onchange="lph(this,'main','lbl_main')">
+      </div>
+      <div class="field">
+        <label>Strip Photo 1</label>
+        <button class="photo-pick-btn" onclick="document.getElementById('inp_s0').click()">
+          <span id="lbl_s0">&#128247; Tap to Choose Photo 1</span>
+        </button>
+        <input type="file" id="inp_s0" accept="image/*" style="display:none;" onchange="lph(this,'s0','lbl_s0')">
+      </div>
+      <div class="field">
+        <label>Strip Photo 2</label>
+        <button class="photo-pick-btn" onclick="document.getElementById('inp_s1').click()">
+          <span id="lbl_s1">&#128247; Tap to Choose Photo 2</span>
+        </button>
+        <input type="file" id="inp_s1" accept="image/*" style="display:none;" onchange="lph(this,'s1','lbl_s1')">
+      </div>
+      <div class="field">
+        <label>Strip Photo 3</label>
+        <button class="photo-pick-btn" onclick="document.getElementById('inp_s2').click()">
+          <span id="lbl_s2">&#128247; Tap to Choose Photo 3</span>
+        </button>
+        <input type="file" id="inp_s2" accept="image/*" style="display:none;" onchange="lph(this,'s2','lbl_s2')">
+      </div>
+      <div class="field">
+        <label>Strip Photo 4</label>
+        <button class="photo-pick-btn" onclick="document.getElementById('inp_s3').click()">
+          <span id="lbl_s3">&#128247; Tap to Choose Photo 4</span>
+        </button>
+        <input type="file" id="inp_s3" accept="image/*" style="display:none;" onchange="lph(this,'s3','lbl_s3')">
+      </div>
+    </div>
+  </div>
+  <button class="gbtn" id="genBtn" onclick="generateFlyer()">&#9889; Generate Flyer</button>
+</div>
+<div class="pp">
+  <div class="ptop">
+    <div class="plabel2">Live Preview &#8212; 1080 x 1350</div>
+  </div>
+  <div class="loadwrap" id="loadWrap"><div class="spin"></div><div class="lmain">Building Flyer</div><div class="lsub" id="loadStep">Reading details...</div></div>
+  <div class="empty" id="emptyState">
+    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#BEAF87" stroke-width=".8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    <p>Paste Crexi link<br>Upload photos<br>Hit Generate</p>
+  </div>
+  <div class="pfw" id="previewWrap" style="display:none;">
+    <iframe id="previewFrame" scrolling="no"></iframe>
+    <div style="font-size:9px;color:#2a2a2a;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-top:6px;">50% preview</div>
+  </div>
+  <div class="dlbar" id="dlBar" style="display:none;">
+    <button class="dlbtn" onclick="dlFlyer()">&#11015; Download HTML</button>
+    <button class="dlbtn2" onclick="copyCode()">Copy Code</button>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="page" id="pg-agents">
+  <div class="am">
+    <h2>Agent Manager</h2>
+    <p>Upload agent photos and info once &#8212; appears on every flyer automatically.</p>
+    <div class="agrid" id="agentGrid"></div>
+    <button class="addabtn" onclick="addAgent()">+ Add Agent</button><br><br>
+    <button class="savebtn" onclick="saveAgents()" style="font-size:18px;padding:16px 40px;">&#10003; Save Agents</button><div style="font-size:12px;color:#808285;margin-top:8px;letter-spacing:1px;">Save first, then go to Create Flyer and hit Generate</div>
+    <div class="saveok" id="saveOk">&#10003; Saved</div>
+  </div>
+</div>
+
+<div class="page" id="pg-social">
+  <div class="smp">
+    <div><h2>Social Media Caption</h2><p>Generate a caption with hashtags. Fill property details first.</p></div>
+    <div><div class="stitle">Platform</div><div class="pgrid">
+      <button class="platbtn active" onclick="setPlatform(this,'instagram')">Instagram</button>
+      <button class="platbtn" onclick="setPlatform(this,'linkedin')">LinkedIn</button>
+      <button class="platbtn" onclick="setPlatform(this,'facebook')">Facebook</button>
+    </div></div>
+    <button class="gencap" id="capBtn" onclick="genCaption()">Generate Caption + Hashtags</button>
+    <div><div class="stitle">Caption</div><div class="capbox" id="captionBox">Your caption will appear here...</div></div>
+    <div><div class="stitle">C21 Hashtags</div><div class="htags">#Century21Commercial #C21Commercial #CommercialRealEstate #RaleighRealEstate #NCrealestate #TriangleCRE #C21Providence #Century21Providence #NorthCarolinaRealEstate #RaleighCRE #CREInvestment #CommercialProperty #RaleighNC</div></div>
+    <button class="copycap" onclick="copyCaption()">Copy Caption + Hashtags</button>
+  </div>
+</div>
+<script>
+var curType='OFFICE SPACE', curSubtype='OFFICE \u2022 CREATIVE \u2022 MIXED-USE', curTypeKey='office';
+var curStatus='FOR SALE', genHTML='', curPlatform='instagram', currentCaption='';
+var photos={main:null,s0:null,s1:null,s2:null,s3:null};
+var agents=JSON.parse(localStorage.getItem('c21ag')||'null')||[
+  {name:'Pat Flanagan',   title:'SVP of Commercial\nReal Estate / Broker',phone:'919.302.3298',photo:null,active:true},
+  {name:'Heather Miller', title:'Commercial\nReal Estate Broker',         phone:'984.363.2648',photo:null,active:true},
+  {name:'Dolph Enescar',  title:'Commercial\nReal Estate Broker',         phone:'716.710.2540',photo:null,active:true},
+  {name:'Jose Cruz',      title:'Commercial\nReal Estate Broker',         phone:'984.239.8452',photo:null,active:true},
+  {name:'Ewan Ross',      title:'Commercial\nReal Estate Broker',         phone:'919.200.0961',photo:null,active:true}
+];
+
+function goTab(t){
+  document.querySelectorAll('.tab').forEach(function(el,i){el.classList.toggle('active',['flyer','agents','social'][i]===t);});
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('pg-'+t).classList.add('active');
+  if(t==='agents') renderAgents();
+}
+
+function setType(btn,type,subtype,key){
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  curType=type; curSubtype=subtype; curTypeKey=key;
+  setDefs();
+}
+
+function setStatus(btn,status){
+  document.querySelectorAll('.sbtn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  curStatus=status;
+  var m={'FOR SALE':'Asking Price','FOR LEASE':'Lease Rate','SOLD':'Sale Price','UNDER CONTRACT':'Asking Price'};
+  document.getElementById('priceLabel').value=m[status]||'Asking Price';
+}
+
+function setDefs(){
+  var m={'FOR SALE':'Asking Price','FOR LEASE':'Lease Rate','SOLD':'Sale Price','UNDER CONTRACT':'Asking Price'};
+  document.getElementById('priceLabel').value=m[curStatus]||'Asking Price';
+  var d={
+    office:     {sqf:'0,000 SQF', z:'OX-3',f1:'PRIME LOCATION - EASY HIGHWAY ACCESS',           f2:'EASY ACCESS TO I-440 I-540 AND DOWNTOWN RALEIGH',f3:'EXCELLENT VISIBILITY AND SIGNAGE OPPORTUNITY',   f4:'IDEAL FOR OFFICE CREATIVE OR MIXED-USE CONCEPTS'},
+    flex:       {sqf:'0,000 SQF', z:'IX-3',f1:'FLEXIBLE OFFICE AND WAREHOUSE COMBO SPACE',       f2:'DOCK-HIGH LOADING AND GRADE-LEVEL DOORS ON SITE',f3:'OPEN FLOOR PLAN EASY TO CONFIGURE FOR ANY USE',  f4:'IDEAL FOR FLEX LIGHT INDUSTRIAL OR SHOWROOM USE'},
+    retail:     {sqf:'0,000 SQF', z:'NC-3',f1:'HIGH TRAFFIC RETAIL CORRIDOR PRIME LOCATION',     f2:'50000+ VPD TRAFFIC COUNT SIGNALIZED INTERSECTION',f3:'EXCELLENT STREET FRONTAGE AND VISIBILITY',        f4:'IDEAL FOR RETAIL RESTAURANT OR SERVICE CONCEPTS'},
+    industrial: {sqf:'00,000 SQF',z:'I-1', f1:'PRIME INDUSTRIAL PARK IMMEDIATE HIGHWAY ACCESS',  f2:'DOCK-HIGH LOADING GRADE-LEVEL DOORS TRAILER PARKING',f3:'32 FT CLEAR HEIGHT 3-PHASE ELECTRIC HEAVY POWER',f4:'IDEAL FOR LOGISTICS MANUFACTURING OR DISTRIBUTION'},
+    multifamily:{sqf:'00 UNITS',  z:'RM-2',f1:'PRIME MULTIFAMILY INVESTMENT OPPORTUNITY',        f2:'STRONG OCCUPANCY RATE ABOVE MARKET AVERAGE',     f3:'EXCELLENT CAP RATE WITH VALUE-ADD POTENTIAL',     f4:'IDEAL FOR INVESTORS SEEKING STABLE CASH FLOW'},
+    land:       {sqf:'0.00 ACRES',z:'NX-3',f1:'PRIME DEVELOPMENT SITE IN GROWING RALEIGH AREA',  f2:'FLAT TOPOGRAPHY ALL UTILITIES AVAILABLE ON SITE', f3:'HIGH VISIBILITY CORNER LOT WITH ROAD FRONTAGE',   f4:'IDEAL FOR RETAIL OFFICE OR MIXED-USE DEVELOPMENT'},
+    medical:    {sqf:'0,000 SQF', z:'MX-3',f1:'PRIME MEDICAL DISTRICT LOCATION HIGH DEMAND AREA', f2:'ADA COMPLIANT EXAM ROOMS AND WAITING AREA READY',f3:'AMPLE PARKING ACCESSIBLE TO ALL PATIENTS',        f4:'IDEAL FOR MEDICAL DENTAL OR SPECIALTY PRACTICE'},
+    restaurant: {sqf:'0,000 SQF', z:'NC-3',f1:'HIGH FOOT TRAFFIC PROVEN RESTAURANT CORRIDOR',    f2:'FULLY EQUIPPED COMMERCIAL KITCHEN WITH TYPE I HOOD',f3:'PATIO POTENTIAL AND EXCELLENT STREET VISIBILITY', f4:'AMPLE PARKING WITH DRIVE-THRU POTENTIAL AVAILABLE'},
+    autobody:   {sqf:'0,000 SQF', z:'I-1', f1:'ESTABLISHED AUTO BODY LOCATION WITH FULL EQUIPMENT',f2:'SPRAY BOOTHS LIFTS AND EQUIPMENT INCLUDED ON SITE',f3:'HEAVY POWER 3-PHASE 200+ AMP SERVICE ON SITE',  f4:'IDEAL FOR AUTO BODY COLLISION REPAIR OR PAINT SHOP'},
+    dealership: {sqf:'0,000 SQF', z:'I-2', f1:'HIGH VISIBILITY AUTO DEALERSHIP LOCATION',         f2:'SHOWROOM SERVICE BAYS AND OFFICES ALL INCLUDED',  f3:'MAJOR TRAFFIC CORRIDOR EXCEPTIONAL EXPOSURE',     f4:'IDEAL FOR AUTO SALES SPECIALTY OR FLEET VEHICLES'},
+    storage:    {sqf:'00,000 SQF',z:'I-1', f1:'ESTABLISHED SELF STORAGE STRONG OCCUPANCY',       f2:'CLIMATE CONTROLLED AND DRIVE-UP UNITS AVAILABLE', f3:'24/7 ACCESS SECURITY CAMERAS AND GATED ENTRY',    f4:'IDEAL FOR SELF STORAGE OPERATOR OR PASSIVE INVESTOR'},
+    hotel:      {sqf:'000 KEYS',  z:'HT-2',f1:'PRIME HOSPITALITY LOCATION HIGH DEMAND MARKET',   f2:'STRONG OCCUPANCY RATE AND ADR ABOVE MARKET',      f3:'BRAND FLAG OR INDEPENDENT OPPORTUNITY AVAILABLE', f4:'IDEAL FOR INVESTORS SEEKING HOSPITALITY RETURNS'},
+    gasstation: {sqf:'0,000 SQF', z:'NC-3',f1:'HIGH TRAFFIC SIGNALIZED CORNER GAS AND C-STORE',  f2:'FUELING CANOPY PUMPS AND CONVENIENCE STORE ON SITE',f3:'CAR WASH AND ADDITIONAL REVENUE STREAMS',       f4:'IDEAL FOR FUEL OPERATOR OR C-STORE INVESTOR'},
+    mixeduse:   {sqf:'0,000 SQF', z:'MX-3',f1:'PRIME MIXED-USE LOCATION IN GROWING RALEIGH AREA',f2:'GROUND FLOOR RETAIL WITH RESIDENTIAL OR OFFICE ABOVE',f3:'HIGH FOOT TRAFFIC AND EXCELLENT STREET VISIBILITY',f4:'IDEAL FOR INVESTOR OR OWNER-OPERATOR'},
+    other:      {sqf:'0,000 SQF', z:'XX-0',f1:'PRIME COMMERCIAL LOCATION IN THE TRIANGLE AREA',  f2:'EXCELLENT VISIBILITY AND ACCESSIBILITY FROM ALL SIDES',f3:'STRONG MARKET FUNDAMENTALS GROWING DEMAND',  f4:'CONTACT US TODAY FOR FULL DETAILS AND PRIVATE TOUR'}
+  }[curTypeKey];
+  if(d){
+    document.getElementById('sqf').value=d.sqf;
+    document.getElementById('zoning').value=d.z;
+    document.getElementById('feat1').value=d.f1;
+    document.getElementById('feat2').value=d.f2;
+    document.getElementById('feat3').value=d.f3;
+    document.getElementById('feat4').value=d.f4;
+  }
+}
+
+function lph(input,key,lblId){
+  var f=input.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(e){
+    photos[key]=e.target.result;
+    var lbl=document.getElementById(lblId);
+    if(lbl){
+      lbl.textContent='✅ '+f.name.slice(0,30);
+      lbl.parentElement.classList.add('picked');
+    }
+  };
+  r.readAsDataURL(f);
+}
+
+function setAI(msg){document.getElementById('aiTxt').textContent=msg;}
+
+async function readLink(source){
+  var inputId = source==='crexi' ? 'crexiUrl2' : 'crexiUrl';
+  var btnId   = source==='crexi' ? 'crexiBtn2' : 'crexiBtn';
+  var url=document.getElementById(inputId).value.trim();
+  if(!url){alert('Please enter a URL first');return;}
+  var btn=document.getElementById(btnId);
+  btn.disabled=true; btn.textContent='...';
+  setAI('Searching LoopNet listing... please wait');
+  try{
+    var searchPrompt = 'Search for this commercial real estate listing: '+url+'. Find the full property details including: complete address, asking price or lease rate, building size in square feet, lot size, zoning code, property type (office/retail/industrial/etc), listing status (for sale or for lease), year built, cap rate if available, and at least 4 specific key property features or highlights. Search the URL directly and also try searching the property address on LoopNet and CoStar.';
+    var body1=JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:2000,
+      tools:[{type:'web_search_20250305',name:'web_search'}],
+      messages:[{role:'user',content:searchPrompt}]
+    });
+    var apiK=getKey();
+    if(!apiK){setAI('Please enter your Anthropic API key above first');btn.disabled=false;btn.textContent='Read \u2192';return;}
+    var apiUrl=window.location.hostname==='localhost'||window.location.protocol==='file:'?'https://api.anthropic.com/v1/messages':'/api'; var headers1={'Content-Type':'application/json'}; if(apiUrl.includes('anthropic')){headers1['x-api-key']=apiK;headers1['anthropic-version']='2023-06-01';headers1['anthropic-dangerous-direct-browser-access']='true';} var res1=await fetch(apiUrl,{method:'POST',headers:headers1,body:body1,mode:'cors'});
+    var data1=await res1.json();
+    console.log('Step1 done, content blocks:',data1.content.length);
+    setAI('Extracting property details...');
+    var instruction='You just searched for a commercial real estate listing. Now extract the property details and output ONLY a raw JSON object. Nothing else. No explanation. No markdown. Start with { end with }.\n\nJSON structure:\n{"propertyType":"office","status":"FOR SALE","address":"123 Main St","city":"Raleigh","state":"NC","zip":"27601","price":"$1,250,000","priceLabel":"Asking Price","priceSub":"Contact for Price","sqf":"2,025 SQF","zoning":"OX-3","subtype":"OFFICE - CREATIVE - MIXED-USE","feat1":"FIRST KEY FEATURE IN ALL CAPS","feat2":"SECOND KEY FEATURE IN ALL CAPS","feat3":"THIRD KEY FEATURE IN ALL CAPS","feat4":"FOURTH KEY FEATURE IN ALL CAPS"}\n\npropertyType: office,flex,retail,industrial,multifamily,land,medical,restaurant,autobody,dealership,storage,hotel,gasstation,mixeduse,other\nstatus: FOR SALE,FOR LEASE,SOLD,UNDER CONTRACT\nfeat1-4: real specific features from the listing in ALL CAPS, max 50 chars each';
+    var body2=JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:800,
+      messages:[
+        {role:'user',content:'Search for this Crexi listing: '+url},
+        {role:'assistant',content:data1.content},
+        {role:'user',content:instruction}
+      ]
+    });
+    var apiUrl2=window.location.hostname==='localhost'||window.location.protocol==='file:'?'https://api.anthropic.com/v1/messages':'/api'; var headers2={'Content-Type':'application/json'}; if(apiUrl2.includes('anthropic')){headers2['x-api-key']=apiK;headers2['anthropic-version']='2023-06-01';headers2['anthropic-dangerous-direct-browser-access']='true';} var res2=await fetch(apiUrl2,{method:'POST',headers:headers2,body:body2,mode:'cors'});
+    var data2=await res2.json();
+    var txt=data2.content.map(function(b){return b.type==='text'?b.text:'';}).join('');
+    console.log('Step2:',txt.slice(0,200));
+    var j1=txt.indexOf('{'), j2=txt.lastIndexOf('}');
+    if(j1===-1||j2===-1) throw new Error('No JSON in: '+txt.slice(0,200));
+    var p=JSON.parse(txt.slice(j1,j2+1));
+    if(p.address) document.getElementById('address').value=[p.address,p.city,p.state,p.zip].filter(Boolean).join(', ');
+    if(p.price)      document.getElementById('price').value=p.price;
+    if(p.priceLabel) document.getElementById('priceLabel').value=p.priceLabel;
+    if(p.sqf)        document.getElementById('sqf').value=p.sqf;
+    if(p.zoning)     document.getElementById('zoning').value=p.zoning;
+    if(p.feat1)      document.getElementById('feat1').value=p.feat1;
+    if(p.feat2)      document.getElementById('feat2').value=p.feat2;
+    if(p.feat3)      document.getElementById('feat3').value=p.feat3;
+    if(p.feat4)      document.getElementById('feat4').value=p.feat4;
+    if(p.propertyType){
+      document.querySelectorAll('.tbtn').forEach(function(b){
+        var oc=b.getAttribute('onclick')||'';
+        if(oc.indexOf("'"+p.propertyType+"'")!==-1){
+          b.classList.add('active');
+          var m=oc.match(/setType\(this,'([^']+)','([^']+)','([^']+)'\)/);
+          if(m){curType=m[1];curSubtype=m[2];curTypeKey=m[3];}
+        } else b.classList.remove('active');
+      });
+    }
+    if(p.subtype) curSubtype=p.subtype;
+    if(p.status){
+      curStatus=p.status;
+      document.querySelectorAll('.sbtn').forEach(function(b){
+        b.classList.toggle('active',b.textContent.trim().toUpperCase()===p.status);
+      });
+    }
+    setAI('Listing loaded! Review details, upload photos, then Generate');
+  }catch(e){
+    console.error('Crexi error:',e);
+    setAI('Could not auto-read listing - please fill in details manually below');
+  }
+  btn.disabled=false; btn.textContent='Search \u2192';
+}
+
+// Icons - using template literals only in their own functions (valid)
+var G='stroke="#BEAF87" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+var IS='width="28" height="28" viewBox="0 0 24 24" fill="none"';
+var WS='style="flex-shrink:0;margin-top:2px;"';
+function iPin(){return '<svg '+IS+' '+G+' '+WS+'><path d="M12 21s-7-7.5-7-11a7 7 0 1 1 14 0c0 3.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';}
+function iCar(){return '<svg '+IS+' '+G+' '+WS+'><path d="M5 11l1.8-5h10.4L19 11M5 11H3v4h1.5v2h3v-2h9v2h3v-2H21v-4h-2M5 11h14"/><circle cx="7.5" cy="15" r="1.2"/><circle cx="16.5" cy="15" r="1.2"/></svg>';}
+function iEye(){return '<svg '+IS+' '+G+' '+WS+'><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';}
+function iGrid(){return '<svg '+IS+' '+G+' '+WS+'><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>';}
+function iTruck(){return '<svg '+IS+' '+G+' '+WS+'><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>';}
+function iHeart(){return '<svg '+IS+' '+G+' '+WS+'><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';}
+function iFork(){return '<svg '+IS+' '+G+' '+WS+'><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>';}
+function iWrench(){return '<svg '+IS+' '+G+' '+WS+'><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';}
+function iBed(){return '<svg '+IS+' '+G+' '+WS+'><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v6H2M6 8v4"/></svg>';}
+function iTree(){return '<svg '+IS+' '+G+' '+WS+'><polygon points="12 2 22 20 2 20"/><line x1="12" y1="20" x2="12" y2="22"/></svg>';}
+function iPark(){return '<svg '+IS+' '+G+' '+WS+'><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>';}
+function iBolt(){return '<svg '+IS+' '+G+' '+WS+'><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';}
+function iShield(){return '<svg '+IS+' '+G+' '+WS+'><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';}
+function iTrend(){return '<svg '+IS+' '+G+' '+WS+'><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>';}
+function iStar(){return '<svg '+IS+' '+G+' '+WS+'><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';}
+
+function pickIcon(text,pos){
+  var t=text.toUpperCase();
+  if(t.indexOf('ACCESS')!==-1||t.indexOf('HIGHWAY')!==-1||t.indexOf('VPD')!==-1) return pos===0?iPin():iCar();
+  if(t.indexOf('VISIB')!==-1||t.indexOf('SIGNAGE')!==-1||t.indexOf('FRONTAGE')!==-1) return iEye();
+  if(t.indexOf('DOCK')!==-1||t.indexOf('LOADING')!==-1||t.indexOf('LOGISTICS')!==-1||t.indexOf('WAREHOUSE')!==-1) return iTruck();
+  if(t.indexOf('MEDICAL')!==-1||t.indexOf('HEALTH')!==-1||t.indexOf('DENTAL')!==-1||t.indexOf('ADA')!==-1) return iHeart();
+  if(t.indexOf('KITCHEN')!==-1||t.indexOf('FOOD')!==-1||t.indexOf('HOOD')!==-1||t.indexOf('RESTAURANT')!==-1) return iFork();
+  if(t.indexOf('AUTO')!==-1||t.indexOf('SPRAY')!==-1||t.indexOf('LIFT')!==-1||t.indexOf('DEALER')!==-1) return iWrench();
+  if(t.indexOf('UNIT')!==-1||t.indexOf('APARTMENT')!==-1||t.indexOf('OCCUPANCY')!==-1) return iBed();
+  if(t.indexOf('ACRE')!==-1||t.indexOf('LAND')!==-1||t.indexOf('TOPOGRAPHY')!==-1) return iTree();
+  if(t.indexOf('PARKING')!==-1||t.indexOf('DRIVE-THRU')!==-1) return iPark();
+  if(t.indexOf('POWER')!==-1||t.indexOf('ELECTRIC')!==-1||t.indexOf('PHASE')!==-1) return iBolt();
+  if(t.indexOf('STORAGE')!==-1||t.indexOf('CLIMATE')!==-1||t.indexOf('SECURITY')!==-1) return iShield();
+  if(t.indexOf('CAP RATE')!==-1||t.indexOf('RETURN')!==-1||t.indexOf('INVEST')!==-1||t.indexOf('INCOME')!==-1) return iTrend();
+  if(t.indexOf('IDEAL')!==-1||t.indexOf('PERFECT')!==-1) return iGrid();
+  if(t.indexOf('LOCATION')!==-1||t.indexOf('ADDRESS')!==-1) return iPin();
+  var fb=[iPin,iCar,iEye,iGrid,iStar,iShield,iTrend,iBolt];
+  return fb[pos%fb.length]();
+}
+
+function assignIcons(feats){
+  var icons=feats.map(function(f,i){return pickIcon(f,i);});
+  var used=[];
+  var all=[iPin,iCar,iEye,iGrid,iTruck,iHeart,iFork,iWrench,iBed,iTree,iPark,iBolt,iShield,iTrend,iStar];
+  return icons.map(function(ic,i){
+    var s=ic.slice(0,50);
+    if(used.indexOf(s)!==-1){
+      for(var j=0;j<all.length;j++){var s2=all[j]().slice(0,50);if(used.indexOf(s2)===-1){used.push(s2);return all[j]();}}
+    }
+    used.push(s); return ic;
+  });
+}
+
+function fmt(text){
+  var words=text.split(' '), lines=[], line='';
+  for(var i=0;i<words.length;i++){
+    var w=words[i];
+    if((line+' '+w).trim().length>28&&line){lines.push(line.trim());line=w;}
+    else line=(line+' '+w).trim();
+  }
+  if(line) lines.push(line.trim());
+  return lines.slice(0,3).join('<br>');
+}
+
+function buildFlyer(fd,agentHTML){
+  var icons=assignIcons([fd.feat1,fd.feat2,fd.feat3,fd.feat4]);
+  var addrP=fd.address.split(',');
+  var aL1=(addrP[0]||fd.address).trim().toUpperCase();
+  var aL2=addrP.slice(1).join(',').trim().toUpperCase()||'RALEIGH, NC';
+  var mainStyle=photos.main?'background-image:url('+JSON.stringify(photos.main)+');background-size:cover;background-position:center;':'background:#1a1a1a;display:flex;align-items:center;justify-content:center;';
+  var noImg='<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><div style="font-size:11px;color:#333;letter-spacing:2px;text-transform:uppercase;margin-top:8px;">Add Property Photo</div>';
+  function stripDiv(key,col){
+    var s=photos[key]?'background-image:url('+JSON.stringify(photos[key])+');background-size:cover;background-position:center;':'background:'+col+';display:flex;align-items:center;justify-content:center;';
+    var inner=photos[key]?'':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2a2a2a" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+    return '<div style="flex:1;height:100%;'+s+'">'+inner+'</div>';
+  }
+  return '<!DOCTYPE html><html><head><meta charset="UTF-8"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0;}body{background:#0D0D0D;}</style></head><body>'
+  +'<div style="width:1080px;height:1350px;background:#0D0D0D;display:flex;flex-direction:column;overflow:hidden;font-family:Barlow Semi Condensed,Arial Narrow,sans-serif;color:#fff;">'
+  // HEADER
+  +'<div style="display:flex;align-items:stretch;background:#0D0D0D;border-bottom:3px solid #BEAF87;flex-shrink:0;min-height:152px;">'
+  +'<div style="display:flex;align-items:center;gap:15px;padding:16px 20px;border-right:2px solid #BEAF87;flex-shrink:0;min-width:248px;">'
+  +'<svg width="72" height="72" viewBox="0 0 76 76" fill="none" style="flex-shrink:0;"><circle cx="38" cy="38" r="34" stroke="#BEAF87" stroke-width="3.5" fill="none" stroke-dasharray="162 54" stroke-dashoffset="-13"/><text x="38" y="50" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="30" font-weight="900" fill="#BEAF87">21</text></svg>'
+  +'<div><div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:20px;font-weight:700;color:#fff;white-space:nowrap;line-height:1.1;">CENTURY 21.</div><div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:20px;font-weight:700;color:#fff;white-space:nowrap;line-height:1.1;">COMMERCIAL</div><div style="font-size:13px;color:#BEAF87;letter-spacing:1px;white-space:nowrap;margin-top:5px;">Providence</div></div>'
+  +'</div>'
+  +'<div style="flex:1;padding:14px 28px;display:flex;flex-direction:column;justify-content:center;">'
+  +'<div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-weight:800;font-size:80px;color:#fff;line-height:0.88;text-transform:uppercase;white-space:nowrap;">'+fd.type+'</div>'
+  +'<div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-weight:800;font-size:80px;color:#BEAF87;line-height:0.88;text-transform:uppercase;white-space:nowrap;">'+fd.status+'</div>'
+  +'<div style="font-size:14px;font-weight:600;color:#808285;letter-spacing:5px;text-transform:uppercase;margin-top:9px;white-space:nowrap;">'+fd.subtype+'</div>'
+  +'</div></div>'
+  // MAIN
+  +'<div style="display:flex;flex-shrink:0;height:370px;">'
+  +'<div style="position:relative;flex:1;overflow:hidden;'+mainStyle+'">'
+  +(photos.main?'':'<div style="text-align:center;">'+noImg+'</div>')
+  +'<div style="position:absolute;bottom:0;left:0;background:#0D0D0D;border-top:2px solid #BEAF87;border-right:2px solid #BEAF87;padding:11px 20px;">'
+  +'<div style="font-size:11px;font-weight:600;letter-spacing:3px;color:#808285;text-transform:uppercase;margin-bottom:2px;">'+fd.priceLabel+'</div>'
+  +'<div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-weight:800;font-size:52px;color:#BEAF87;line-height:1;white-space:nowrap;">'+fd.price+'</div>'
+  +'<div style="font-size:12px;color:#555;letter-spacing:2px;text-transform:uppercase;margin-top:2px;">'+fd.priceSub+'</div>'
+  +'</div></div>'
+  +'<div style="width:288px;flex-shrink:0;background:#111;display:flex;flex-direction:column;border-left:1px solid #2a2a2a;">'
+  +'<div style="flex:1;padding:13px 14px;display:flex;align-items:flex-start;gap:12px;">'+icons[0]+'<div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:16px;font-weight:700;color:#fff;line-height:1.3;text-transform:uppercase;">'+fmt(fd.feat1)+'</div></div>'
+  +'<div style="height:1px;background:#2a2a2a;flex-shrink:0;"></div>'
+  +'<div style="flex:1;padding:13px 14px;display:flex;align-items:flex-start;gap:12px;">'+icons[1]+'<div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:16px;font-weight:700;color:#fff;line-height:1.3;text-transform:uppercase;">'+fmt(fd.feat2)+'</div></div>'
+  +'<div style="height:1px;background:#2a2a2a;flex-shrink:0;"></div>'
+  +'<div style="flex:1;padding:13px 14px;display:flex;align-items:flex-start;gap:12px;">'+icons[2]+'<div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:16px;font-weight:700;color:#fff;line-height:1.3;text-transform:uppercase;">'+fmt(fd.feat3)+'</div></div>'
+  +'<div style="height:1px;background:#2a2a2a;flex-shrink:0;"></div>'
+  +'<div style="flex:1;padding:13px 14px;display:flex;align-items:flex-start;gap:12px;">'+icons[3]+'<div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:16px;font-weight:700;color:#fff;line-height:1.3;text-transform:uppercase;">'+fmt(fd.feat4)+'</div></div>'
+  +'</div></div>'
+  // PHOTO STRIP
+  +'<div style="display:flex;flex-shrink:0;height:178px;gap:3px;border-top:3px solid #BEAF87;border-bottom:3px solid #BEAF87;">'
+  +stripDiv('s0','#181818')+stripDiv('s1','#1e1e1e')+stripDiv('s2','#181818')+stripDiv('s3','#1e1e1e')
+  +'</div>'
+  // STATS
+  +'<div style="display:flex;flex-shrink:0;border-bottom:1px solid #2a2a2a;background:#0D0D0D;">'
+  +'<div style="flex:1;padding:15px 8px;text-align:center;border-right:1px solid #2a2a2a;display:flex;flex-direction:column;align-items:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#BEAF87" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:5px;"><rect x="2" y="7" width="20" height="10" rx="1"/><path d="M6 7v3M9 7v2M12 7v3M15 7v2M18 7v3"/></svg><div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#808285;margin-bottom:3px;white-space:nowrap;">Building Size</div><div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:21px;font-weight:800;color:#BEAF87;line-height:1;white-space:nowrap;">'+fd.sqf+'</div></div>'
+  +'<div style="flex:1;padding:15px 8px;text-align:center;border-right:1px solid #2a2a2a;display:flex;flex-direction:column;align-items:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#BEAF87" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:5px;"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg><div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#808285;margin-bottom:3px;white-space:nowrap;">Zoning</div><div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:21px;font-weight:800;color:#BEAF87;line-height:1;white-space:nowrap;">'+fd.zoning+'</div></div>'
+  +'<div style="flex:1;padding:15px 8px;text-align:center;border-right:1px solid #2a2a2a;display:flex;flex-direction:column;align-items:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#BEAF87" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:5px;"><path d="M12 21s-7-7.5-7-11a7 7 0 1 1 14 0c0 3.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#808285;margin-bottom:3px;white-space:nowrap;">Location</div><div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:16px;font-weight:800;color:#BEAF87;line-height:1.2;white-space:nowrap;">'+aL1+'</div><div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:16px;font-weight:800;color:#BEAF87;line-height:1.2;white-space:nowrap;">'+aL2+'</div></div>'
+  +'<div style="flex:1;padding:15px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#BEAF87" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:5px;"><path d="M3 21h18M5 21V9l7-6 7 6v12"/><path d="M9 21v-5h6v5"/></svg><div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#808285;margin-bottom:3px;white-space:nowrap;">Property Type</div><div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:15px;font-weight:800;color:#BEAF87;line-height:1.2;white-space:nowrap;">'+fd.type+'</div><div style="font-size:10px;color:#555;margin-top:3px;white-space:nowrap;">'+fd.status+'</div></div>'
+  +'</div>'
+  // TEAM
+  +'<div style="flex:1;padding:16px 30px 20px;background:#0D0D0D;display:flex;flex-direction:column;border-top:3px solid #BEAF87;">'
+  +'<div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:13px;font-weight:700;letter-spacing:5px;text-align:center;color:#fff;text-transform:uppercase;padding-bottom:13px;margin-bottom:16px;border-bottom:1px solid #BEAF87;white-space:nowrap;">Your Local Commercial Real Estate Team</div>'
+  +'<div style="display:flex;align-items:flex-start;justify-content:space-between;flex:1;">'+agentHTML+'</div>'
+  +'</div>'
+  +'</div></body></html>';
+}
+
+async function generateFlyer(){
+  // Always reload agents from localStorage to get latest saved state including photos
+  var saved=localStorage.getItem('c21ag');
+  if(saved){
+    try{ agents=JSON.parse(saved); }catch(e){}
+  }
+  var btn=document.getElementById('genBtn');
+  btn.disabled=true; btn.textContent='Building...';
+  document.getElementById('emptyState').style.display='none';
+  document.getElementById('previewWrap').style.display='none';
+  document.getElementById('dlBar').style.display='none';
+  document.getElementById('loadWrap').classList.add('show');
+  var steps=['Reading details...','Assigning icons...','Adding photos...','Building layout...','Adding agents...','Finishing...'];
+  var si=0;
+  var st=setInterval(function(){if(si<steps.length) document.getElementById('loadStep').textContent=steps[si++];},600);
+  var fd={
+    type:curType, subtype:curSubtype, status:curStatus,
+    address:document.getElementById('address').value||'123 MAIN STREET, RALEIGH, NC 27601',
+    price:document.getElementById('price').value||'$0,000,000',
+    priceLabel:document.getElementById('priceLabel').value||'Asking Price',
+    priceSub:curStatus==='FOR LEASE'?'PSF (NNN)':curStatus==='SOLD'?'Closed':'Contact for Price',
+    sqf:document.getElementById('sqf').value||'0,000 SQF',
+    zoning:document.getElementById('zoning').value||'XX-0',
+    feat1:document.getElementById('feat1').value||'FEATURE ONE',
+    feat2:document.getElementById('feat2').value||'FEATURE TWO',
+    feat3:document.getElementById('feat3').value||'FEATURE THREE',
+    feat4:document.getElementById('feat4').value||'FEATURE FOUR'
+  };
+  var activeAgents=agents.filter(function(a){return a.active;});
+  // Auto-size based on agent count
+  var ac=activeAgents.length;
+  var photoSize=ac<=3?'130px':ac===4?'110px':'95px';
+  var nameSize=ac<=3?'17px':ac===4?'15px':'13px';
+  var bodySize=ac<=3?'11px':'10px';
+  var phoneSize=ac<=3?'17px':ac===4?'15px':'13px';
+  var padding=ac<=3?'0 16px':ac===4?'0 8px':'0 4px';
+
+  var agentHTML=activeAgents.map(function(a){
+    var photoHTML=a.photo
+      ?'<img src="'+a.photo+'" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;">'
+      :'<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>';
+    var titleHTML=a.title.replace(/\n/g,'<br>');
+    return '<div style="flex:1;text-align:center;padding:'+padding+';">'
+      +'<div style="width:'+photoSize+';height:'+photoSize+';border-radius:50%;border:2px solid #BEAF87;margin:0 auto 11px;overflow:hidden;background:#1a1a1a;display:flex;align-items:center;justify-content:center;">'+photoHTML+'</div>'
+      +'<div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:'+nameSize+';font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;">'+a.name+'</div>'
+      +'<div style="font-size:'+bodySize+';color:#808285;line-height:1.5;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;">'+titleHTML+'</div>'
+      +'<div style="font-family:Barlow Condensed,Arial Narrow,sans-serif;font-size:'+phoneSize+';font-weight:700;color:#BEAF87;letter-spacing:0.5px;">'+a.phone+'</div>'
+      +'</div>';
+  }).join('');
+  genHTML=buildFlyer(fd,agentHTML);
+  clearInterval(st);
+  document.getElementById('loadWrap').classList.remove('show');
+  document.getElementById('previewFrame').srcdoc=genHTML;
+  document.getElementById('previewWrap').style.display='block';
+  document.getElementById('dlBar').style.display='flex';
+  setAI('Flyer ready - download or copy code');
+  btn.disabled=false; btn.textContent='\u26A1 Generate Flyer';
+}
+
+function copyCode(){
+  navigator.clipboard.writeText(genHTML).then(function(){
+    setAI('Code copied to clipboard!');
+    setTimeout(function(){setAI('Ready');},2000);
+  });
+}
+
+function dlFlyer(){
+  var addr=(document.getElementById('address').value||'flyer').replace(/[^a-z0-9]/gi,'_').slice(0,30);
+  var blob=new Blob([genHTML],{type:'text/html'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='c21_'+curTypeKey+'_'+curStatus.replace(/ /g,'_').toLowerCase()+'_'+addr+'.html';
+  a.click();
+}
+
+function renderAgents(){
+  var grid=document.getElementById('agentGrid');
+  grid.innerHTML='';
+  agents.forEach(function(a,i){
+    var card=document.createElement('div');
+    card.className='acard';
+    var photoEl=a.photo?'<img src="'+a.photo+'" id="apuimg'+i+'">'
+      :'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>';
+    card.innerHTML='<div style="display:flex;align-items:flex-start;justify-content:space-between;"><div style="font-family:Barlow Condensed,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#BEAF87;text-transform:uppercase;">Agent '+(i+1)+'</div><button class="delabtn" onclick="deleteAgent('+i+')">x</button></div>'
+      +'<div class="actop"><div class="apu" id="apu'+i+'" title="Click to upload photo">'+photoEl+'<input type="file" accept="image/*" onchange="loadAgentPhoto(this,'+i+')"></div>'
+      +'<div class="afields"><input type="text" placeholder="Full Name" value="'+a.name+'" oninput="agents['+i+'].name=this.value"><input type="text" placeholder="Phone" value="'+a.phone+'" oninput="agents['+i+'].phone=this.value"></div></div>'
+      +'<div class="field"><label>Title</label><input type="text" placeholder="Commercial Real Estate Broker" value="'+a.title.replace(/\n/g,' ')+'" oninput="agents['+i+'].title=this.value"></div>'
+      +'<div class="atoggle"><div class="tog '+(a.active?'on':'')+'" onclick="toggleAgent('+i+',this)" id="tog'+i+'"></div><span id="toglbl'+i+'">'+(a.active?'Showing on flyers':'Hidden from flyers')+'</span></div>';
+    grid.appendChild(card);
+  });
+}
+
+function loadAgentPhoto(input,idx){
+  var f=input.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(e){
+    agents[idx].photo=e.target.result;
+    var zone=document.getElementById('apu'+idx);
+    var img=document.getElementById('apuimg'+idx);
+    if(!img){img=document.createElement('img');img.id='apuimg'+idx;zone.appendChild(img);}
+    img.src=e.target.result;
+    var sv=zone.querySelector('svg');if(sv) sv.style.display='none';
+  };
+  r.readAsDataURL(f);
+}
+
+function toggleAgent(idx,tog){
+  agents[idx].active=!agents[idx].active;
+  tog.classList.toggle('on');
+  document.getElementById('toglbl'+idx).textContent=agents[idx].active?'Showing on flyers':'Hidden from flyers';
+}
+
+function addAgent(){
+  agents.push({name:'New Agent',title:'Commercial Real Estate Broker',phone:'000.000.0000',photo:null,active:true});
+  renderAgents();
+}
+
+function deleteAgent(idx){
+  if(agents.length<=1){alert('Need at least one agent.');return;}
+  agents.splice(idx,1);
+  renderAgents();
+}
+
+function saveAgents(){
+  localStorage.setItem('c21ag',JSON.stringify(agents));
+  var ok=document.getElementById('saveOk');
+  ok.style.display='block';
+  setTimeout(function(){ok.style.display='none';},3000);
+}
+
+function setPlatform(btn,p){
+  document.querySelectorAll('.platbtn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  curPlatform=p;
+}
+
+async function genCaption(){
+  var btn=document.getElementById('capBtn');
+  btn.disabled=true; btn.textContent='Generating...';
+  document.getElementById('captionBox').textContent='Writing your caption...';
+  var addr=document.getElementById('address').value||'123 Main St, Raleigh NC';
+  var price=document.getElementById('price').value||'Contact for Price';
+  var sqf=document.getElementById('sqf').value||'N/A';
+  var f1=document.getElementById('feat1').value||'';
+  var f2=document.getElementById('feat2').value||'';
+  var guide={
+    instagram:'Instagram: 150-220 words, engaging, emojis, line breaks, call to action. End with 15-20 hashtags.',
+    linkedin:'LinkedIn: 200-300 words, professional tone, value-focused, call to action. 5-8 hashtags at end.',
+    facebook:'Facebook: 100-150 words, friendly tone, 2-3 emojis, clear call to action. 8-10 hashtags at end.'
+  };
+  var prompt=[
+    'Write a social media caption for this commercial real estate listing:',
+    'Property Type: '+curType,
+    'Status: '+curStatus,
+    'Address: '+addr,
+    'Price: '+price,
+    'Size: '+sqf,
+    'Key Features: '+f1+' | '+f2,
+    'Brokerage: Century 21 Commercial Providence',
+    'Platform: '+curPlatform,
+    'Guidelines: '+(guide[curPlatform]||''),
+    'Always include: #Century21Commercial #C21Commercial #CommercialRealEstate #RaleighRealEstate #NCrealestate #TriangleCRE #C21Providence #Century21Providence #NorthCarolinaRealEstate #RaleighCRE #CREInvestment #CommercialProperty #RaleighNC',
+    'Write only the caption text. No explanation or title.'
+  ].join('\n');
+  try{
+    var body=JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,messages:[{role:'user',content:prompt}]});
+    var apiK2=getKey();
+    if(!apiK2){document.getElementById('captionBox').textContent='Please enter your API key first.';btn.disabled=false;btn.textContent='Generate Caption + Hashtags';return;}
+    var apiUrl3=window.location.hostname==='localhost'||window.location.protocol==='file:'?'https://api.anthropic.com/v1/messages':'/api'; var headers3={'Content-Type':'application/json'}; if(apiUrl3.includes('anthropic')){headers3['x-api-key']=apiK2;headers3['anthropic-version']='2023-06-01';headers3['anthropic-dangerous-direct-browser-access']='true';} var res=await fetch(apiUrl3,{method:'POST',headers:headers3,body:body,mode:'cors'});
+    var data=await res.json();
+    currentCaption=data.content.map(function(b){return b.type==='text'?b.text:'';}).join('').trim();
+    document.getElementById('captionBox').textContent=currentCaption;
+  }catch(e){
+    document.getElementById('captionBox').textContent='Error - fill in property details and try again.';
+  }
+  btn.disabled=false; btn.textContent='Generate Caption + Hashtags';
+}
+
+function copyCaption(){
+  if(!currentCaption){alert('Generate a caption first!');return;}
+  navigator.clipboard.writeText(currentCaption).then(function(){
+    setAI('Caption copied!');
+    setTimeout(function(){setAI('Ready');},2000);
+  });
+}
+
+setDefs();
+
+// Load saved API key
+localStorage.setItem('c21_apikey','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');
+var savedKey = localStorage.getItem('c21_apikey');
+if(savedKey){
+  var keyInput = document.getElementById('apiKey');
+  if(keyInput) keyInput.value = savedKey;
+}
+
+function saveKey(val){
+  localStorage.setItem('c21_apikey', val.trim());
+}
+
+function getKey(){
+  return document.getElementById('apiKey').value.trim() || localStorage.getItem('c21_apikey') || '';
+}
+</script>
+</body>
+</html>

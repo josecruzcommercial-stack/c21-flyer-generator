@@ -1,0 +1,12 @@
+{
+  "name": "c21-providence-flyer-generator",
+  "version": "1.0.0",
+  "description": "C21 Commercial Providence Flyer Generator",
+  "main": "c21_proxy_server.js",
+  "scripts": {
+    "start": "node c21_proxy_server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
